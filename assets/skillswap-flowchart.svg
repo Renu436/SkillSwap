@@ -1,1 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880" role="img" aria-label="SkillSwap Student Skill Exchange Platform Dynamic Flowchart">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070D19" />
+      <stop offset="50%" stop-color="#0B1324" />
+      <stop offset="100%" stop-color="#070D19" />
+    </linearGradient>
 
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111C33" />
+      <stop offset="100%" stop-color="#0B1324" />
+    </linearGradient>
+
+    <linearGradient id="headerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <linearGradient id="lsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="100%" stop-color="#022C22" />
+    </linearGradient>
+
+    
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E293B" />
+    </pattern>
+
+    
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#3B82F6" />
+    </marker>
+    <marker id="aCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#06B6D4" />
+    </marker>
+    <marker id="aViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8B5CF6" />
+    </marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10B981" />
+    </marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F43F5E" />
+    </marker>
+
+    
+    <filter id="glowCyan" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glowGreen" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <path id="p_start_home" d="M 245 190 L 305 190" />
+    <path id="p_home_explore" d="M 525 190 L 585 190" />
+    <path id="p_home_how" d="M 415 245 L 415 310" />
+    <path id="p_explore_search" d="M 835 190 L 895 190" />
+    <path id="p_search_no" d="M 1020 245 L 1020 295" />
+    <path id="p_search_yes" d="M 1145 190 L 1185 190 L 1185 415 L 1145 415" />
+    <path id="p_no_clear" d="M 905 340 L 710 340 L 710 245" />
+    <path id="p_modal_form" d="M 895 450 L 835 450" />
+    <path id="p_form_val" d="M 585 450 L 525 450" />
+    <path id="p_val_err" d="M 415 505 L 415 560" />
+    <path id="p_val_ok" d="M 305 450 L 245 450" />
+    <path id="p_ok_ls" d="M 135 505 L 135 560" />
+    <path id="p_err_retry" d="M 525 595 L 710 595 L 710 520" />
+  </defs>
+
+  <style>
+    .title { font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 26px; fill: #F8FAFC; letter-spacing: 1.5px; }
+    .subtitle { font-family: Consolas, monospace; font-size: 13px; fill: #22D3EE; letter-spacing: 1px; }
+    .badge { font-family: Consolas, monospace; font-size: 10px; font-weight: bold; fill: #070D19; letter-spacing: 0.8px; }
+    .ntitle { font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 13.5px; fill: #F8FAFC; }
+    .ntext { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #CBD5E1; }
+    .mono { font-family: Consolas, monospace; font-size: 11px; fill: #94A3B8; }
+    .archTitle { font-family: Consolas, monospace; font-size: 12px; font-weight: bold; fill: #F8FAFC; letter-spacing: 1px; }
+    .edgeLabel { font-family: Consolas, monospace; font-size: 10px; font-weight: bold; }
+
+    .flow { stroke-dasharray: 8 6; animation: dashMove 1.8s linear infinite; }
+    .flowSlow { stroke-dasharray: 10 7; animation: dashMove 2.8s linear infinite; }
+    @keyframes dashMove { to { stroke-dashoffset: -28; } }
+
+    .pulse { animation: borderPulse 3.2s ease-in-out infinite; }
+    @keyframes borderPulse {
+      0%, 100% { stroke-opacity: 0.65; }
+      50% { stroke-opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .flowSlow, .pulse { animation: none !important; }
+      .particles { display: none; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1400" height="880" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="1400" height="880" fill="url(#dots)" opacity="0.65" />
+  <rect x="18" y="18" width="1364" height="844" rx="16" fill="none" stroke="#1E293B" stroke-width="2" />
+
+  
+  <text x="700" y="54" text-anchor="middle" class="title">SKILLSWAP — STUDENT SKILL EXCHANGE FLOWCHART</text>
+  <text x="700" y="78" text-anchor="middle" class="subtitle">React.js · Vite · CSS3 · Lucide React · React Hooks · Browser LocalStorage</text>
+  <line x1="48" y1="96" x2="1352" y2="96" stroke="url(#headerLine)" stroke-width="2" />
+
+  
+  
+  <rect x="45" y="130" width="200" height="115" rx="10" fill="url(#cardGrad)" stroke="#3B82F6" stroke-width="2" class="pulse" />
+  <rect x="57" y="119" width="76" height="20" rx="4" fill="#3B82F6" />
+  <text x="95" y="133" text-anchor="middle" class="badge">01. START</text>
+  <text x="145" y="160" text-anchor="middle" class="ntitle">User Visits Website</text>
+  <text x="61" y="186" class="ntext">• Opens SkillSwap app</text>
+  <text x="61" y="206" class="ntext">• Loads Navbar &amp; Hero</text>
+  <text x="61" y="226" class="ntext">• Intro content displayed</text>
+
+  
+  <rect x="305" y="130" width="220" height="115" rx="10" fill="url(#cardGrad)" stroke="#06B6D4" stroke-width="2" class="pulse" />
+  <rect x="317" y="119" width="84" height="20" rx="4" fill="#06B6D4" />
+  <text x="359" y="133" text-anchor="middle" class="badge">02. HOMEPAGE</text>
+  <text x="415" y="160" text-anchor="middle" class="ntitle">Main Heading &amp; CTAs</text>
+  <text x="321" y="186" class="ntext">• Explore Skills</text>
+  <text x="321" y="206" class="ntext">• Offer a Skill</text>
+  <text x="321" y="226" class="ntext">• Learn How It Works</text>
+
+  
+  <rect x="305" y="310" width="220" height="62" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+  <text x="415" y="335" text-anchor="middle" class="ntitle" font-size="12">Additional Sections</text>
+  <text x="415" y="355" text-anchor="middle" class="mono">HowItWorks · Community · Footer</text>
+
+  
+  <rect x="585" y="130" width="250" height="115" rx="10" fill="url(#cardGrad)" stroke="#06B6D4" stroke-width="2" class="pulse" />
+  <rect x="597" y="119" width="90" height="20" rx="4" fill="#06B6D4" />
+  <text x="642" y="133" text-anchor="middle" class="badge">03. EXPLORE</text>
+  <text x="710" y="160" text-anchor="middle" class="ntitle">Explore Skills Grid</text>
+  <text x="601" y="185" class="ntext">• Skill name &amp; description</text>
+  <text x="601" y="205" class="ntext">• Category &amp; difficulty</text>
+  <text x="601" y="225" class="ntext">• Student availability</text>
+
+  
+  <rect x="895" y="130" width="250" height="115" rx="10" fill="url(#cardGrad)" stroke="#8B5CF6" stroke-width="2" class="pulse" />
+  <rect x="907" y="119" width="110" height="20" rx="4" fill="#8B5CF6" />
+  <text x="962" y="133" text-anchor="middle" class="badge">04. FILTERING</text>
+  <text x="1020" y="160" text-anchor="middle" class="ntitle">Search &amp; Category Filter</text>
+  <text x="911" y="185" class="ntext">• Keyword in name/desc</text>
+  <text x="911" y="205" class="ntext">• Filter by category</text>
+  <text x="911" y="225" class="ntext">• Checks matching results</text>
+
+  
+  <rect x="905" y="295" width="230" height="68" rx="8" fill="#4C0519" stroke="#F43F5E" stroke-width="1.8" />
+  <text x="1020" y="324" text-anchor="middle" class="ntitle" fill="#FDA4AF">No Results Found</text>
+  <text x="1020" y="346" text-anchor="middle" class="ntext" font-size="11">Show message + Clear Filters</text>
+
+  
+  
+  <rect x="895" y="395" width="250" height="110" rx="10" fill="url(#cardGrad)" stroke="#06B6D4" stroke-width="2" class="pulse" />
+  <rect x="907" y="384" width="90" height="20" rx="4" fill="#06B6D4" />
+  <text x="952" y="398" text-anchor="middle" class="badge">05. DETAILS</text>
+  <text x="1020" y="426" text-anchor="middle" class="ntitle">Skill Details Modal</text>
+  <text x="911" y="452" class="ntext">• Click any SkillCard</text>
+  <text x="911" y="472" class="ntext">• View full info &amp; level</text>
+  <text x="911" y="492" class="ntext">• Close or proceed to form</text>
+
+  
+  <rect x="585" y="395" width="250" height="125" rx="10" fill="url(#cardGrad)" stroke="#3B82F6" stroke-width="2" class="pulse" />
+  <rect x="597" y="384" width="84" height="20" rx="4" fill="#3B82F6" />
+  <text x="639" y="398" text-anchor="middle" class="badge">06. FORM</text>
+  <text x="710" y="426" text-anchor="middle" class="ntitle">Skill Exchange Form</text>
+  <text x="601" y="451" class="ntext">• Full name &amp; email</text>
+  <text x="601" y="471" class="ntext">• Skill they can teach</text>
+  <text x="601" y="491" class="ntext">• Skill they want to learn</text>
+
+  
+  <rect x="305" y="395" width="220" height="110" rx="10" fill="#2E1065" stroke="#8B5CF6" stroke-width="2" class="pulse" />
+  <rect x="317" y="384" width="98" height="20" rx="4" fill="#8B5CF6" />
+  <text x="366" y="398" text-anchor="middle" class="badge">VALIDATION</text>
+  <text x="415" y="428" text-anchor="middle" class="ntitle">Validate Inputs</text>
+  <text x="321" y="454" class="ntext">• Required fields check</text>
+  <text x="321" y="474" class="ntext">• Email format check</text>
+  <text x="321" y="494" class="ntext">• Prevent empty submit</text>
+
+  
+  <rect x="305" y="560" width="220" height="68" rx="8" fill="#4C0519" stroke="#F43F5E" stroke-width="1.8" />
+  <text x="415" y="589" text-anchor="middle" class="ntitle" fill="#FDA4AF">Validation Failed</text>
+  <text x="415" y="611" text-anchor="middle" class="ntext" font-size="11">Display error messages</text>
+
+  
+  <rect x="45" y="395" width="200" height="110" rx="10" fill="url(#lsGrad)" stroke="#10B981" stroke-width="2" filter="url(#glowGreen)" />
+  <rect x="57" y="384" width="92" height="20" rx="4" fill="#10B981" />
+  <text x="103" y="398" text-anchor="middle" class="badge">07. SUCCESS</text>
+  <text x="145" y="426" text-anchor="middle" class="ntitle" fill="#34D399">Submission Saved</text>
+  <text x="61" y="452" class="ntext">• Confirmation message</text>
+  <text x="61" y="472" class="ntext">• Persist state locally</text>
+  <text x="61" y="492" class="ntext">• Option to reset form</text>
+
+  
+  <rect x="45" y="560" width="200" height="68" rx="8" fill="#022C22" stroke="#10B981" stroke-width="1.8" />
+  <text x="145" y="588" text-anchor="middle" class="ntitle" fill="#34D399">Browser LocalStorage</text>
+  <text x="145" y="610" text-anchor="middle" class="mono">JSON Persistence (No DB)</text>
+
+  
+  <rect x="45" y="675" width="1310" height="160" rx="12" fill="#0B1324" stroke="#1E293B" stroke-width="2" />
+  <rect x="61" y="664" width="280" height="22" rx="4" fill="#22D3EE" />
+  <text x="201" y="679" text-anchor="middle" class="badge">INTERNAL REACT ARCHITECTURE &amp; DATA FLOW</text>
+
+  
+  <g transform="translate(68, 704)">
+    <rect x="0" y="0" width="190" height="106" rx="8" fill="#111C33" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="95" y="28" text-anchor="middle" class="archTitle" fill="#A78BFA">skills.js</text>
+    <text x="95" y="52" text-anchor="middle" class="ntext">Static dataset providing</text>
+    <text x="95" y="70" text-anchor="middle" class="ntext">skill objects &amp; metadata</text>
+    <text x="95" y="90" text-anchor="middle" class="mono">Data Source</text>
+
+    <rect x="215" y="0" width="215" height="106" rx="8" fill="#111C33" stroke="#06B6D4" stroke-width="1.5" />
+    <text x="322" y="28" text-anchor="middle" class="archTitle" fill="#22D3EE">App.jsx</text>
+    <text x="322" y="52" text-anchor="middle" class="ntext">Navbar · Hero · HowItWorks</text>
+    <text x="322" y="70" text-anchor="middle" class="ntext">ExploreSkills · ExchangeForm</text>
+    <text x="322" y="90" text-anchor="middle" class="mono">Community · Footer</text>
+
+    <rect x="455" y="0" width="215" height="106" rx="8" fill="#111C33" stroke="#3B82F6" stroke-width="1.5" />
+    <text x="562" y="28" text-anchor="middle" class="archTitle" fill="#60A5FA">ExploreSkills</text>
+    <text x="562" y="52" text-anchor="middle" class="ntext">Search · Category Filter</text>
+    <text x="562" y="70" text-anchor="middle" class="ntext">SkillCard · SkillModal</text>
+    <text x="562" y="90" text-anchor="middle" class="mono">Read &amp; Filter Data</text>
+
+    <rect x="695" y="0" width="185" height="106" rx="8" fill="#111C33" stroke="#8B5CF6" stroke-width="1.5" />
+    <text x="787" y="28" text-anchor="middle" class="archTitle" fill="#A78BFA">React Hooks</text>
+    <text x="787" y="52" text-anchor="middle" class="ntext">State management &amp;</text>
+    <text x="787" y="70" text-anchor="middle" class="ntext">user interaction logic</text>
+    <text x="787" y="90" text-anchor="middle" class="mono">useState / useEffect</text>
+
+    <rect x="905" y="0" width="175" height="106" rx="8" fill="#111C33" stroke="#10B981" stroke-width="1.5" />
+    <text x="992" y="28" text-anchor="middle" class="archTitle" fill="#34D399">LocalStorage</text>
+    <text x="992" y="52" text-anchor="middle" class="ntext">Persists submitted</text>
+    <text x="992" y="70" text-anchor="middle" class="ntext">exchange requests</text>
+    <text x="992" y="90" text-anchor="middle" class="mono">Browser Storage</text>
+
+    <rect x="1105" y="0" width="160" height="106" rx="8" fill="#111C33" stroke="#06B6D4" stroke-width="1.5" />
+    <text x="1185" y="28" text-anchor="middle" class="archTitle" fill="#22D3EE">CSS3 + Vite</text>
+    <text x="1185" y="52" text-anchor="middle" class="ntext">Responsive layout</text>
+    <text x="1185" y="70" text-anchor="middle" class="ntext">&amp; Lucide React icons</text>
+    <text x="1185" y="90" text-anchor="middle" class="mono">HostPeppy (planned)</text>
+  </g>
+
+  
+  <g fill="none" stroke-width="2.2">
+    <use href="#p_start_home" stroke="#3B82F6" class="flow" marker-end="url(#aBlue)" />
+    <use href="#p_home_explore" stroke="#06B6D4" class="flow" marker-end="url(#aCyan)" />
+    <use href="#p_home_how" stroke="#64748B" class="flowSlow" marker-end="url(#aCyan)" />
+    <use href="#p_explore_search" stroke="#8B5CF6" class="flow" marker-end="url(#aViolet)" />
+    <use href="#p_search_no" stroke="#F43F5E" class="flow" marker-end="url(#aRed)" />
+    <use href="#p_no_clear" stroke="#06B6D4" class="flowSlow" marker-end="url(#aCyan)" />
+    <use href="#p_search_yes" stroke="#06B6D4" class="flowSlow" marker-end="url(#aCyan)" />
+    <use href="#p_modal_form" stroke="#3B82F6" class="flow" marker-end="url(#aBlue)" />
+    <use href="#p_form_val" stroke="#8B5CF6" class="flow" marker-end="url(#aViolet)" />
+    <use href="#p_val_err" stroke="#F43F5E" class="flow" marker-end="url(#aRed)" />
+    <use href="#p_err_retry" stroke="#3B82F6" class="flowSlow" marker-end="url(#aBlue)" />
+    <use href="#p_val_ok" stroke="#10B981" class="flow" marker-end="url(#aGreen)" />
+    <use href="#p_ok_ls" stroke="#10B981" class="flow" marker-end="url(#aGreen)" />
+  </g>
+
+  
+  <text x="1030" y="274" class="edgeLabel" fill="#FDA4AF">NO</text>
+  <text x="1194" y="305" class="edgeLabel" fill="#22D3EE">YES</text>
+  <text x="775" y="332" class="edgeLabel" fill="#22D3EE">Clear Filters</text>
+  <text x="425" y="536" class="edgeLabel" fill="#FDA4AF">FAIL</text>
+  <text x="275" y="440" class="edgeLabel" fill="#34D399">PASS</text>
+  <text x="580" y="587" class="edgeLabel" fill="#60A5FA">Fix &amp; Resubmit</text>
+
+  
+  <g class="particles">
+    <circle r="4" fill="#3B82F6" filter="url(#glowCyan)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_start_home" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#06B6D4" filter="url(#glowCyan)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_home_explore" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#8B5CF6" filter="url(#glowCyan)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_explore_search" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#06B6D4" filter="url(#glowCyan)">
+      <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#p_search_yes" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#3B82F6" filter="url(#glowCyan)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_modal_form" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#8B5CF6" filter="url(#glowCyan)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_form_val" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#10B981" filter="url(#glowGreen)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_val_ok" /></animateMotion>
+    </circle>
+    <circle r="4" fill="#10B981" filter="url(#glowGreen)">
+      <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p_ok_ls" /></animateMotion>
+    </circle>
+  </g>
+</svg>
