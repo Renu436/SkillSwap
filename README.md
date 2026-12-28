@@ -1,94 +1,108 @@
-# SkillSwap
+<div align="center">
 
-A student skill exchange platform where students can share what they know and learn what they need — no money required, just knowledge.
+# SkillSwap — Student Skill Exchange Platform
+
+<p>
+  <img src="https://img.shields.io/badge/React.js-070D19?style=for-the-badge&logo=react&logoColor=22D3EE" alt="React.js" />
+  <img src="https://img.shields.io/badge/Vite-070D19?style=for-the-badge&logo=vite&logoColor=A78BFA" alt="Vite" />
+  <img src="https://img.shields.io/badge/CSS3-070D19?style=for-the-badge&logo=css3&logoColor=38BDF8" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Lucide_React-070D19?style=for-the-badge&logo=react&logoColor=60A5FA" alt="Lucide React" />
+  <img src="https://img.shields.io/badge/LocalStorage-070D19?style=for-the-badge&logo=googlechrome&logoColor=34D399" alt="Browser LocalStorage" />
+</p>
+
+<p>
+  A modern, frontend-focused web platform where students can discover skills they want to learn and connect with opportunities to exchange their existing skills with peers.
+</p>
+
+<p>
+  <a href="#features"><b>Features</b></a> •
+  <a href="#dynamic-workflow--architecture"><b>Workflow Diagram</b></a> •
+  <a href="#component-architecture"><b>Architecture</b></a> •
+  <a href="#getting-started"><b>Getting Started</b></a>
+</p>
+
+</div>
+
+---
 
 ## Overview
 
-SkillSwap connects students who want to teach their skills with students who want to learn them. The platform features skill browsing, search and filtering, a skill exchange request form, and a community section.
+**SkillSwap** is built as a responsive single-page React application bundled with Vite. It uses static skill data (`skills.js`), client-side search and category filtering, modal-based skill previews, validated skill-exchange requests, and **browser LocalStorage** persistence—requiring no external backend or database.
 
-**Live features:**
-- 12 skill cards across 6 categories (Programming, Design, Communication, Data & AI, Media, Marketing)
-- Real-time search by name and description
-- Category filtering with combined search+filter support
-- Skill detail modal with focus trap
-- Exchange request form with validation and localStorage persistence
-- Responsive design for desktop, tablet, and mobile
-- Smooth scroll navigation
+---
 
 ## Tech Stack
 
-- **React 19** — component-based UI
-- **Vite 8** — build tool and dev server
-- **JavaScript (ES modules)** — no TypeScript
-- **CSS3** — component-scoped stylesheets with CSS custom properties
-- **lucide-react** — icon library
+| Layer | Technology |
+|---|---|
+| Frontend Framework | React.js |
+| Build Tool | Vite |
+| Styling | CSS3 (responsive layouts & modern SaaS theme) |
+| Icons | Lucide React |
+| State Management | React Hooks (`useState`, `useEffect`) |
+| Storage | Browser LocalStorage (JSON persistence) |
+| Deployment | HostPeppy *(planned)* |
 
-## Project Structure
+---
 
-```
-skillswap/
-├── index.html
-├── vite.config.js
-├── package.json
-├── src/
-│   ├── main.jsx
-│   ├── App.jsx
-│   ├── index.css
-│   ├── App.css
-│   ├── styles/
-│   │   └── variables.css
-│   ├── data/
-│   │   └── skills.js
-│   └── components/
-│       ├── Navbar.jsx / Navbar.css
-│       ├── Hero.jsx / Hero.css
-│       ├── HowItWorks.jsx / HowItWorks.css
-│       ├── ExploreSkills.jsx / ExploreSkills.css
-│       ├── SkillCard.jsx / SkillCard.css
-│       ├── SkillModal.jsx / SkillModal.css
-│       ├── ExchangeForm.jsx / ExchangeForm.css
-│       ├── Community.jsx / Community.css
-│       └── Footer.jsx / Footer.css
-```
+## Features
 
-## Setup and Development
+- **Homepage & Hero Section:** Clear introduction to SkillSwap with call-to-action buttons to **Explore Skills**, **Offer a Skill**, or **Learn How It Works**.
+- **Explore Skills Grid:** Displays skill cards containing the skill name, short description, category, difficulty level, and student availability.
+- **Real-Time Search & Category Filter:** Searches skill names and descriptions, filters by category, shows a no-results message when nothing matches, and lets users clear filters with one click.
+- **Skill Details Modal:** Clicking any skill card opens a detailed modal with options to close or jump straight to the exchange form.
+- **Validated Skill Exchange Form:** Collects full name, email address, skill to teach, and skill to learn, with inline error messages for missing or invalid inputs.
+- **Submission Success & LocalStorage:** Displays a confirmation message, saves submissions in browser LocalStorage, and supports resetting the form.
+- **Supporting Sections:** Dedicated **How SkillSwap Works**, **Community**, and **Footer** sections.
 
-**Prerequisites:** Node.js 18 or later, npm 9 or later.
+---
 
-```bash
-# Install dependencies
-npm install
+## Dynamic Workflow & Architecture
 
-# Start development server (http://localhost:5173)
-npm run dev
+![SkillSwap Dynamic Flowchart](assets/skillswap-flowchart.svg)
 
-# Lint source files
-npm run lint
-```
+<details>
+<summary><b>Interactive Main User Journey (Mermaid)</b></summary>
 
-## Production Build
+```mermaid
+flowchart TD
+    classDef userAction fill:#1E3A8A,stroke:#3B82F6,stroke-width:2px,color:#F8FAFC
+    classDef uiComponent fill:#0F172A,stroke:#06B6D4,stroke-width:2px,color:#F8FAFC
+    classDef decision fill:#312E81,stroke:#8B5CF6,stroke-width:2px,color:#F8FAFC
+    classDef logic fill:#2E1065,stroke:#A78BFA,stroke-width:1.8px,color:#F8FAFC
+    classDef storage fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#F8FAFC
+    classDef error fill:#4C0519,stroke:#F43F5E,stroke-width:2px,color:#F8FAFC
 
-```bash
-npm run build
-```
+    Start(["User Visits SkillSwap Homepage"]):::userAction --> Load["Load Navbar, Hero Section & Intro Content"]:::uiComponent
+    Load --> Home{"Homepage CTA Selection"}:::decision
+    Home -->|Learn How It Works| How["How SkillSwap Works Section"]:::uiComponent
+    Home -->|Explore Skills| Explore["Explore Skills Section"]:::uiComponent
+    Home -->|Offer a Skill| FormStart["Skill Exchange Form"]:::uiComponent
 
-Output is written to `dist/`. The entry point is `dist/index.html`. Assets are in `dist/assets/`.
+    Explore --> Search["Enter Keyword / Select Category Filter"]:::userAction
+    Search --> FilterProc["Filter skills.js Data"]:::logic
+    FilterProc --> HasResults{"Matching Skills Found?"}:::decision
+    HasResults -->|No| NoRes["Display No-Results Message"]:::error
+    NoRes --> ClearBtn["Click Clear Filters"]:::userAction
+    ClearBtn --> Explore
+    HasResults -->|Yes| ShowCards["Display Filtered Skill Cards"]:::uiComponent
+    ShowCards --> CardClick["Click a Skill Card"]:::userAction
 
-```bash
-# Preview the production build locally
-npm run preview
-```
+    CardClick --> Modal["Open Skill Details Modal"]:::uiComponent
+    Modal --> ModalAction{"Modal Action"}:::decision
+    ModalAction -->|Close| ShowCards
+    ModalAction -->|Proceed to Exchange| FormStart
 
-## Deployment
+    FormStart --> EnterData["Enter Name, Email, Teach & Learn Skills"]:::userAction
+    EnterData --> Submit["Submit Form"]:::userAction
+    Submit --> Validate{"Validation Passed?"}:::decision
+    Validate -->|No| ShowErr["Display Inline Error Messages"]:::error
+    ShowErr --> EnterData
+    Validate -->|Yes| Confirm["Display Confirmation Message"]:::storage
+    Confirm --> SaveLS[("Save to Browser LocalStorage")]:::storage
+    SaveLS --> ResetOpt["Reset Form Option"]:::userAction
+    ResetOpt -->|Reset| FormStart
 
-The production build is a static website with no server-side routing requirements. It can be deployed to any static host (HostPeppy, GitHub Pages, Netlify, Vercel, etc.) by uploading the contents of the `dist/` folder.
+    How --> Community["Community Section"]:::uiComponent
+    Community --> Footer["Footer (Navigation & Info Links)"]:::uiComponent
 
-The base path is `/` (Vite default), which is correct for root-domain hosting.
-
-## Form Data Persistence
-
-Skill exchange requests submitted through the form are saved to `localStorage` under the key `skillswap_submissions` as a JSON array. Each entry includes all form fields plus an `id` (timestamp) and `submittedAt` (ISO 8601 string).
-
-## Browser Support
-
-Targets modern evergreen browsers. CSS custom properties, `backdrop-filter`, and `grid` are used extensively.
